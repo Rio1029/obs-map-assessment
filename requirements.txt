@@ -1,0 +1,11 @@
+numpy>=1.26
+scipy>=1.11
+pillow>=10.0
+open3d>=0.18
+trimesh>=4.0
+matplotlib>=3.8
+# segment.py only
+torch>=2.1
+transformers>=4.40
+# make_traj.py / render_replica.py need habitat-sim 0.3.x, installed with conda:
+#   conda install habitat-sim=0.3.3 -c conda-forge -c aihabitat

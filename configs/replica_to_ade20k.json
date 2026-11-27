@@ -1,0 +1,87 @@
+{
+  "_note": "Replica class -> ADE20K names (any synonym in OneFormer's id2label) that count as correct. Classes left out (none, switch, wall-plug) have no ADE20K match and are not scored. Blinds and window accept each other because the blinds in Replica cover the windows.",
+  "blanket": [
+    "blanket"
+  ],
+  "blinds": [
+    "blind",
+    "curtain",
+    "window"
+  ],
+  "book": [
+    "book"
+  ],
+  "chair": [
+    "chair",
+    "armchair",
+    "swivel chair",
+    "seat"
+  ],
+  "cushion": [
+    "cushion",
+    "pillow"
+  ],
+  "ceiling": [
+    "ceiling"
+  ],
+  "door": [
+    "door",
+    "screen door"
+  ],
+  "floor": [
+    "floor",
+    "rug"
+  ],
+  "indoor-plant": [
+    "plant",
+    "flower"
+  ],
+  "lamp": [
+    "lamp",
+    "light",
+    "sconce"
+  ],
+  "picture": [
+    "painting",
+    "poster"
+  ],
+  "pillar": [
+    "column",
+    "pole"
+  ],
+  "plant-stand": [
+    "base",
+    "table"
+  ],
+  "plate": [
+    "plate"
+  ],
+  "pot": [
+    "pot",
+    "vase"
+  ],
+  "sofa": [
+    "sofa"
+  ],
+  "stool": [
+    "stool",
+    "ottoman"
+  ],
+  "table": [
+    "table",
+    "coffee table",
+    "desk"
+  ],
+  "wall": [
+    "wall"
+  ],
+  "window": [
+    "window",
+    "blind",
+    "curtain"
+  ],
+  "rug": [
+    "rug",
+    "floor"
+  ]
+}

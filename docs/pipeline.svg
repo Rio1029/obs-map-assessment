@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 620" width="1380" height="620" font-family="Noto Sans, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .hn { font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.5px; }
+      .ht { font-size: 12px; font-weight: 700; fill: #334155; letter-spacing: 1.5px; }
+      .t  { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .b  { font-size: 12.5px; fill: #475569; }
+      .m  { font-size: 12px; fill: #0f172a; font-family: DejaVu Sans Mono, monospace; }
+      .lbl { font-size: 11.5px; fill: #64748b; font-style: italic; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .ln { stroke: #475569; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .geo { fill: #0f766e; }
+      .sem { fill: #b45309; }
+      .neu { fill: #64748b; }
+      .out { fill: #be123c; }
+    </style>
+  </defs>
+
+  <rect width="1380" height="620" fill="#f8fafc"/>
+
+  <text x="40" y="36" font-size="20" font-weight="700" fill="#0f172a">Baseline — observation-aware map assessment</text>
+  <text x="40" y="56" font-size="12.5" fill="#64748b">Offline, per 5 cm voxel, no ground truth used. Output: which regions need to be observed again, and why.</text>
+
+  <!-- stage headers -->
+  <g>
+    <text class="hn" x="40"  y="88">01</text><text class="ht" x="64"  y="88">MAPPING</text>
+    <text class="hn" x="305" y="88">02</text><text class="ht" x="329" y="88">VOXEL EVIDENCE</text>
+    <text class="hn" x="570" y="88">03</text><text class="ht" x="594" y="88">PER-VOXEL SCORES</text>
+    <text class="hn" x="835" y="88">04</text><text class="ht" x="859" y="88">DECISION</text>
+    <text class="hn" x="1100" y="88">05</text><text class="ht" x="1124" y="88">OUTPUT</text>
+    <path d="M40,96 H270 M305,96 H535 M570,96 H800 M835,96 H1065 M1100,96 H1340" stroke="#334155" stroke-width="2"/>
+  </g>
+
+  <!-- 01 MAPPING -->
+  <rect class="card" x="62" y="120" width="208" height="100"/>
+  <rect class="neu" x="62" y="120" width="5" height="100"/>
+  <text class="t" x="80" y="146">Input frames</text>
+  <text class="b" x="80" y="168">Habitat · Replica room_0</text>
+  <text class="b" x="80" y="186">RGB · noisy depth · intrinsics</text>
+
+  <rect class="card" x="62" y="250" width="208" height="100"/>
+  <rect class="neu" x="62" y="250" width="5" height="100"/>
+  <text class="t" x="80" y="276">SLAM · ma-long</text>
+  <text class="b" x="80" y="298">MapAnything submaps,</text>
+  <text class="b" x="80" y="316">SALAD loops, gtsam graph</text>
+  <text class="b" x="80" y="334">→ keyframe poses, point cloud</text>
+
+  <rect class="card" x="62" y="380" width="208" height="100"/>
+  <rect class="sem" x="62" y="380" width="5" height="100"/>
+  <text class="t" x="80" y="406">OneFormer (Swin-L)</text>
+  <text class="b" x="80" y="428">ADE20K, per keyframe</text>
+  <text class="b" x="80" y="446">top-3 class probabilities</text>
+  <text class="b" x="80" y="464">per pixel</text>
+
+  <!-- 02 VOXEL EVIDENCE -->
+  <rect class="card" x="305" y="120" width="230" height="100"/>
+  <rect class="neu" x="305" y="120" width="5" height="100"/>
+  <text class="t" x="323" y="146">Voxel grid</text>
+  <text class="b" x="323" y="168">surface ← map points</text>
+  <text class="b" x="323" y="186">free ← ray carving of depth</text>
+  <text class="b" x="323" y="204">unknown · frontier</text>
+
+  <rect class="card" x="305" y="250" width="230" height="100"/>
+  <rect class="geo" x="305" y="250" width="5" height="100"/>
+  <text class="t" x="323" y="276">Observation history H(v)</text>
+  <text class="b" x="323" y="298">every (voxel, keyframe) hit:</text>
+  <text class="b" x="323" y="316">hit point + viewing direction</text>
+  <text class="b" x="323" y="334">+ depth residual per frame</text>
+
+  <rect class="card" x="305" y="380" width="230" height="100"/>
+  <rect class="sem" x="305" y="380" width="5" height="100"/>
+  <text class="t" x="323" y="406">Direction-binned votes</text>
+  <text class="b" x="323" y="428">project voxel into each frame,</text>
+  <text class="b" x="323" y="446">soft-vote top-3 classes into</text>
+  <text class="b" x="323" y="464">12 icosahedron direction bins</text>
+
+  <!-- 03 SCORES -->
+  <rect class="card" x="570" y="120" width="230" height="100"/>
+  <rect class="geo" x="570" y="120" width="5" height="100"/>
+  <text class="t" x="588" y="146">C(v) · coverage</text>
+  <text class="m" x="588" y="170">mean( min(1, n/8),</text>
+  <text class="m" x="588" y="188">      min(1, span/45°),</text>
+  <text class="m" x="588" y="206">      valid-hit ratio )</text>
+
+  <rect class="card" x="570" y="250" width="230" height="100"/>
+  <rect class="geo" x="570" y="250" width="5" height="100"/>
+  <text class="t" x="588" y="276">G(v) · geometric</text>
+  <text class="b" x="588" y="298">std of depth residual r</text>
+  <text class="b" x="588" y="316">+ see-through ratio</text>
+  <text class="m" x="588" y="336">(r &gt; 3 cm: space is empty)</text>
+
+  <rect class="card" x="570" y="380" width="230" height="100"/>
+  <rect class="sem" x="570" y="380" width="5" height="100"/>
+  <text class="t" x="588" y="406">S(v) · semantic</text>
+  <text class="m" x="588" y="430">S = 1 − H(p) / log K</text>
+  <text class="b" x="588" y="452">entropy of pooled class</text>
+  <text class="b" x="588" y="470">distribution</text>
+
+  <!-- 04 DECISION -->
+  <rect class="card" x="835" y="120" width="230" height="230"/>
+  <rect class="geo" x="835" y="120" width="5" height="230"/>
+  <text class="t" x="853" y="146">Priority (C + G)</text>
+  <text class="m" x="853" y="174">mean( rank(1 − C),</text>
+  <text class="m" x="853" y="192">      rank(G) )</text>
+  <text class="b" x="853" y="226">top 15% of voxels flagged,</text>
+  <text class="b" x="853" y="244">labelled by the higher rank:</text>
+  <text class="b" x="853" y="270">• low_coverage</text>
+  <text class="b" x="853" y="288">• inconsistent</text>
+
+  <rect class="card" x="835" y="380" width="230" height="100"/>
+  <rect class="sem" x="835" y="380" width="5" height="100"/>
+  <text class="t" x="853" y="406">Semantic flag</text>
+  <text class="b" x="853" y="428">lowest 5% of S → semantic</text>
+  <text class="b" x="853" y="446">kept out of priority</text>
+  <text class="b" x="853" y="464">(S and C+G are anti-correlated)</text>
+
+  <!-- 05 OUTPUT -->
+  <rect x="1100" y="120" width="240" height="360" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <rect class="out" x="1100" y="120" width="5" height="360"/>
+  <text class="t" x="1120" y="148" font-size="17">Re-observation</text>
+  <text class="t" x="1120" y="170" font-size="17">targets</text>
+  <text class="b" x="1120" y="194">voxel regions (≥ 20 voxels)</text>
+  <g font-size="12.5">
+    <rect x="1120" y="214" width="200" height="28" fill="#fff" stroke="#0f766e"/>
+    <text x="1132" y="233" fill="#0f766e" font-weight="700">low_coverage</text>
+    <rect x="1120" y="252" width="200" height="28" fill="#fff" stroke="#0f766e"/>
+    <text x="1132" y="271" fill="#0f766e" font-weight="700">inconsistent</text>
+    <rect x="1120" y="410" width="200" height="28" fill="#fff" stroke="#b45309"/>
+    <text x="1132" y="429" fill="#b45309" font-weight="700">semantic</text>
+    <rect x="1120" y="300" width="200" height="28" fill="#fff" stroke="#64748b"/>
+    <text x="1132" y="319" fill="#475569" font-weight="700">frontier</text>
+  </g>
+  <text class="b" x="1120" y="356">each with centroid, size,</text>
+  <text class="b" x="1120" y="374">mean scores, type</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M166,220 V248"/>
+  <path class="ln" d="M62,170 H50 V430 H60"/>
+  <text class="lbl" x="16" y="300" transform="rotate(-90 30 300)">RGB</text>
+  <path class="ln" d="M270,300 H287 V170 H303"/>
+  <text class="lbl" x="276" y="236" transform="rotate(-90 280 236)">poses·map·depth</text>
+  <path class="ln" d="M420,220 V248"/>
+  <path class="ln" d="M420,350 V378"/>
+  <path class="ln" d="M270,430 H303"/>
+  <path class="ln" d="M535,300 H552 V170 H568"/>
+  <path class="ln" d="M552,300 H568"/>
+  <path class="ln" d="M535,430 H568"/>
+  <path class="ln" d="M800,170 H833"/>
+  <path class="ln" d="M800,300 H833"/>
+  <path class="ln" d="M800,430 H833"/>
+  <path class="ln" d="M1065,235 H1098"/>
+  <path class="ln" d="M1065,430 H1098"/>
+  <path class="ln" d="M480,120 V108 H1300 V118"/>
+
+  <!-- not in baseline -->
+  <rect x="40" y="520" width="1300" height="70" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="58" y="546" font-size="12" font-weight="700" fill="#64748b" letter-spacing="1.5">OUTSIDE THE BASELINE</text>
+  <text x="58" y="572" font-size="13" fill="#334155"><tspan font-weight="700">Validation</tspan> — per-voxel error vs GT mesh: priority AUROC 0.797 (geometry), S AUROC 0.913 (label errors)</text>
+  <text x="840" y="572" font-size="13" fill="#334155"><tspan font-weight="700">Phase 3</tspan> — view selection R1 → render → SLAM update</text>
+</svg>
